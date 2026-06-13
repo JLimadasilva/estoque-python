@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Controle de Estoque</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📦 Sistema de Controle de Estoque</h1>
+            <div class="resumo-cards" id="resumo-cards">
+                <div class="card">Carregando...</div>
+            </div>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="produtos">📋 Produtos</button>
+            <button class="tab-btn" data-tab="movimentar">🔄 Movimentar</button>
+            <button class="tab-btn" data-tab="cadastro">➕ Novo Produto</button>
+            <button class="tab-btn" data-tab="historico">📜 Histórico</button>
+        </div>
+
+        <div id="tab-produtos" class="tab-content active">
+            <div class="tab-header">
+                <h2>Estoque Atual</h2>
+                <input type="text" id="buscar-produto" placeholder="🔍 Buscar produto..." class="search-box">
+            </div>
+            <div class="table-responsive">
+                <table id="tabela-produtos">
+                    <thead>
+                        <tr><th>ID</th><th>Produto</th><th>Quantidade</th><th>Preço Custo</th><th>Preço Venda</th><th>Ações</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="tab-movimentar" class="tab-content">
+            <h2>Registrar Movimentação</h2>
+            <form id="form-movimentar" class="form-card">
+                <div class="form-group">
+                    <label>Produto:</label>
+                    <select id="produto-id" required>
+                        <option value="">Selecione um produto</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Tipo:</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="tipo" value="entrada" checked> 📥 Entrada</label>
+                        <label><input type="radio" name="tipo" value="saida"> 📤 Saída</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Quantidade:</label>
+                    <input type="number" id="quantidade" placeholder="Digite a quantidade" required>
+                </div>
+                <button type="submit" class="btn-primary">Registrar Movimentação</button>
+            </form>
+            <div id="mensagem-movimentar" class="mensagem"></div>
+        </div>
+
+        <div id="tab-cadastro" class="tab-content">
+            <h2>Cadastrar Novo Produto</h2>
+            <form id="form-cadastro" class="form-card">
+                <div class="form-group">
+                    <label>Nome do Produto:*</label>
+                    <input type="text" id="nome" placeholder="Ex: Camiseta Polo" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Preço de Custo (R$):</label>
+                        <input type="number" id="preco-custo" step="0.01" placeholder="0.00">
+                    </div>
+                    <div class="form-group">
+                        <label>Preço de Venda (R$):</label>
+                        <input type="number" id="preco-venda" step="0.01" placeholder="0.00">
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Cadastrar Produto</button>
+            </form>
+            <div id="mensagem-cadastro" class="mensagem"></div>
+        </div>
+
+        <div id="tab-historico" class="tab-content">
+            <h2>Histórico de Movimentações</h2>
+            <div class="filtro-historico">
+                <label>Filtrar por produto:</label>
+                <select id="filtro-produto-historico">
+                    <option value="">Todos os produtos</option>
+                </select>
+            </div>
+            <div class="table-responsive">
+                <table id="tabela-historico">
+                    <thead>
+                        <tr><th>Data/Hora</th><th>Produto</th><th>Tipo</th><th>Quantidade</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-editar" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Editar Produto</h2>
+            <form id="form-editar">
+                <input type="hidden" id="editar-id">
+                <input type="text" id="editar-nome" placeholder="Nome" required>
+                <input type="number" id="editar-preco-custo" step="0.01" placeholder="Preço custo">
+                <input type="number" id="editar-preco-venda" step="0.01" placeholder="Preço venda">
+                <button type="submit">Salvar</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
